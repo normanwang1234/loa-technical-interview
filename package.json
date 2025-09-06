@@ -1,0 +1,27 @@
+{
+  "name": "tdd-interview-project",
+  "version": "1.0.0",
+  "description": "AI Content Generator API - TDD Interview Project",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "jest --watch",
+    "test:ci": "jest",
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "nodemon": "^3.0.1"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverage": true,
+    "coverageDirectory": "coverage",
+    "testMatch": ["**/tests/**/*.test.js"]
+  }
+}
