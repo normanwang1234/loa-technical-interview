@@ -1,0 +1,20 @@
+{
+  "watch": [
+    "src",
+    "tests"
+  ],
+  "ext": "js,json",
+  "ignore": [
+    "node_modules",
+    "coverage",
+    "*.test.js"
+  ],
+  "exec": "node src/index.js",
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "delay": 1000,
+  "verbose": true,
+  "restartable": "rs",
+  "colours": true
+}

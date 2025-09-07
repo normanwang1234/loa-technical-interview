@@ -1,17 +1,20 @@
 {
   "name": "tdd-interview-project",
   "version": "1.0.0",
-  "description": "AI Content Generator API - TDD Interview Project",
-  "main": "src/app.js",
+  "description": "Interview Project",
+  "main": "src/index.js",
   "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon",
     "test": "jest --watch",
-    "test:ci": "jest",
-    "start": "node src/app.js",
-    "dev": "nodemon src/app.js"
+    "docker:up": "docker-compose up app frontend",
+    "docker:down": "docker-compose down",
+    "docker:reset": "docker-compose down -v && docker-compose up app frontend"
   },
   "dependencies": {
     "express": "^4.18.2",
-    "cors": "^2.8.5"
+    "cors": "^2.8.5",
+    "mongoose": "^8.0.0"
   },
   "devDependencies": {
     "jest": "^29.7.0",

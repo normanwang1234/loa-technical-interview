@@ -1,0 +1,83 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: loa-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: ai_content_generator
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo-init:/docker-entrypoint-initdb.d
+    networks:
+      - app-network
+
+  app:
+    build: .
+    ports:
+      - '3001:3000' # Backend on port 3001
+    environment:
+      - NODE_ENV=development
+      - MONGODB_URI=mongodb://admin:password123@mongodb:27017/ai_content_generator?authSource=admin
+    depends_on:
+      - mongodb
+    volumes:
+      # Mount source code for development (hot reload)
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./package.json:/app/package.json
+      - ./nodemon.json:/app/nodemon.json
+      - ./jest.config.js:/app/jest.config.js
+      # Exclude node_modules to use container's version
+      - /app/node_modules
+    command: npm run dev
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    networks:
+      - app-network
+
+  frontend:
+    build: .
+    ports:
+      - '3000:3000' # Frontend on port 3000
+    environment:
+      - CHOKIDAR_USEPOLLING=true
+      - WATCHPACK_POLLING=true
+      - FAST_REFRESH=false
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+    working_dir: /app/frontend
+    command: npm start
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    networks:
+      - app-network
+
+  # Development service with test runner
+  test:
+    build: .
+    volumes:
+      - ./src:/app/src
+      - ./tests:/app/tests
+      - ./package.json:/app/package.json
+      - ./nodemon.json:/app/nodemon.json
+      - ./jest.config.js:/app/jest.config.js
+      - ./frontend:/app/frontend
+      - /app/node_modules
+      - /app/frontend/node_modules
+    command: npm run test:ci
+    depends_on:
+      - app
+
+volumes:
+  mongodb_data:
+
+networks:
+  app-network:
+    driver: bridge
