@@ -13,8 +13,11 @@
   "env": {
     "NODE_ENV": "development"
   },
-  "delay": 1000,
+  "delay": 2000,
   "verbose": true,
   "restartable": "rs",
-  "colours": true
+  "colours": true,
+  "legacyWatch": true,
+  "polling": true,
+  "pollingInterval": 2000
 }
